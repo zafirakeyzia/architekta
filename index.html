@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Architekta - Platform Konstruksi Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark: #000000;
+            --light: #FFFFFF;
+            --gray: #F5F5F5;
+            --text-gray: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--dark) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--light) !important;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand .gold {
+            color: var(--primary-gold);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--light);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+
+        .bottom-nav .nav-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .bottom-nav .nav-link {
+            color: var(--text-gray);
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .bottom-nav .nav-link i {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .bottom-nav .nav-link.active,
+        .bottom-nav .nav-link:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a1a 100%);
+            color: var(--light);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .hero .gold {
+            color: var(--primary-gold);
+        }
+
+        /* Cards */
+        .feature-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--primary-gold);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-gold), #f4d03f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: var(--primary-gold);
+            color: var(--dark);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #c19b2d;
+            transform: scale(1.05);
+            color: var(--dark);
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: var(--light);
+            border: 2px solid var(--dark);
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-dark:hover {
+            background: transparent;
+            color: var(--dark);
+        }
+
+        /* Upload Section */
+        .upload-zone {
+            border: 3px dashed var(--primary-gold);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--gray);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            background: #fff;
+            border-color: var(--dark);
+        }
+
+        .upload-zone i {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Project Types */
+        .project-type {
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .project-type:hover {
+            border-color: var(--primary-gold);
+            transform: scale(1.05);
+        }
+
+        .project-type.active {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: var(--dark);
+        }
+
+        .project-type i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Progress Tracker */
+        .progress-step {
+            position: relative;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-step .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 3px solid #e0e0e0;
+        }
+
+        .progress-step.active .step-number {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: var(--dark);
+        }
+
+        .progress-step.completed .step-number {
+            background: var(--dark);
+            border-color: var(--dark);
+            color: var(--light);
+        }
+
+        /* Material Selector */
+        .material-card {
+            background: var(--light);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .material-card:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .material-card.selected {
+            border-color: var(--primary-gold);
+            background: #fffef7;
+        }
+
+        /* Loading Animation */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        .crane-loader {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            padding-bottom: 80px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: linear-gradient(135deg, var(--dark), #2a2a2a);
+            color: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+        }
+
+        /* Chat Bot */
+        .chat-widget {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-widget i {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Toast Notification */
+        .custom-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--dark);
+            color: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 9999;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .custom-toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .feature-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Visualization Preview */
+        .preview-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-image {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .comparison-slider {
+            margin: 2rem 0;
+        }
+
+        /* RAB Table */
+        .rab-table {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .rab-table th {
+            background: var(--dark);
+            color: var(--light);
+            font-weight: 700;
+            padding: 1rem;
+        }
+
+        .rab-table td {
+            padding: 0.75rem 1rem;
+        }
+
+        .rab-total {
+            background: var(--primary-gold);
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Badge */
+        .badge-gold {
+            background: var(--primary-gold);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* Install Button */
+        .install-prompt {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: var(--light);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 998;
+            animation: bounce 2s infinite;
+        }
+
+        .install-prompt.show {
+            display: block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <span class="navbar-brand">
+                <i class="fas fa-hard-hat"></i> ARCHITEKTA<span class="gold">.</span>
+            </span>
+            <button class="btn btn-gold btn-sm" id="installBtn" style="display: none;">
+                <i class="fas fa-download"></i> Install App
+            </button>
+        </div>
+    </nav>
+
+    <!-- Install Prompt -->
+    <div class="install-prompt" id="installPrompt">
+        <i class="fas fa-mobile-alt"></i> Install aplikasi untuk pengalaman terbaik
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" onclick="openChatbot()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="custom-toast" id="customToast">
+        <i class="fas fa-check-circle"></i> <span id="toastMessage"></span>
+    </div>
+
+    <!-- HOME SECTION -->
+    <section id="homeSection" class="content-section active">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="container">
+                <h1>Transformasi Digital <span class="gold">Konstruksi Indonesia</span></h1>
+                <p class="lead mb-4">Platform B2C & B2B untuk RAB Instan, Visualisasi AI, dan Manajemen Proyek 100% Transparan</p>
+                <button class="btn btn-gold me-2" onclick="showSection('visualizeSection')">
+                    <i class="fas fa-magic"></i> Mulai Visualisasi
+                </button>
+                <button class="btn btn-dark" onclick="showSection('estimateSection')">
+                    <i class="fas fa-calculator"></i> Hitung RAB
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Stats -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-number">500+</div>
+                        <div>Proyek Selesai</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-number">98%</div>
+                        <div>Kepuasan Klien</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-number">150+</div>
+                        <div>Kontraktor UMKM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <h3 class="mb-4 fw-bold">Fitur Unggulan</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card" onclick="showSection('visualizeSection')">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Material Style Simulation</h5>
+                        <p class="text-muted mb-0">Visualisasi real-time material pada foto lokasi proyek Anda dengan teknologi AI</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card" onclick="showSection('estimateSection')">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">RAB Instan & Detail</h5>
+                        <p class="text-muted mb-0">Rencana Anggaran Biaya otomatis dan akurat dalam hitungan detik</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Lokasi + Survey AI</h5>
+                        <p class="text-muted mb-0">Rekomendasi teknis real-time berdasarkan kondisi lokasi proyek</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">AR View</h5>
+                        <p class="text-muted mb-0">Lihat hasil renovasi secara real-time melalui Augmented Reality</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Share Proposal Instan</h5>
+                        <p class="text-muted mb-0">Kirim proposal RAB dan render via WhatsApp/Email dalam format PDF</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">Marketplace Premium</h5>
+                        <p class="text-muted mb-0">Akses langsung ke supplier material premium berkualitas tinggi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Info -->
+            <div class="text-center mt-5 mb-4">
+                <p class="text-muted small">
+                    <i class="fas fa-user-graduate"></i> Developed by <strong>ANDINI ZAFIRA KEYZIA SUSANTIO</strong><br>
+                    Mahasiswa Semester 5, Jurusan Bisnis Digital
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUALIZE SECTION -->
+    <section id="visualizeSection" class="content-section">
+        <div class="container mt-4">
+            <h2 class="fw-bold mb-4"><i class="fas fa-magic"></i> Visualisasi Proyek</h2>
+            
+            <!-- Project Type Selection -->
+            <div class="mb-4">
+                <h5 class="fw-bold mb-3">Pilih Jenis Proyek</h5>
+                <div class="row g-3">
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('pagar')">
+                            <i class="fas fa-border-all"></i>
+                            <div class="small fw-bold">Pagar</div>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('wpc')">
+                            <i class="fas fa-th-large"></i>
+                            <div class="small fw-bold">WPC</div>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('plafon')">
+                            <i class="fas fa-layer-group"></i>
+                            <div class="small fw-bold">Plafon</div>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('cat')">
+                            <i class="fas fa-paint-roller"></i>
+                            <div class="small fw-bold">Cat</div>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('kusen')">
+                            <i class="fas fa-door-open"></i>
+                            <div class="small fw-bold">Kusen</div>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="project-type" onclick="selectProject('bata')">
+                            <i class="fas fa-cube"></i>
+                            <div class="small fw-bold">Bata</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone mb-4" onclick="document.getElementById('fileInput').click()">
+                <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="previewImage(event)">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h5 class="fw-bold mb-2">Upload Foto Lokasi</h5>
+                <p class="text-muted mb-0">Klik untuk memilih foto ruangan atau lahan proyek Anda</p>
+            </div>
+
+            <!-- Preview Container -->
+            <div id="previewContainer" style="display: none;">
+                <div class="preview-container">
+                    <img id="previewImage" class="preview-image" src="" alt="Preview">
+                </div>
+
+                <!-- Material Selection -->
+                <h5 class="fw-bold mb-3">Pilih Material & Style</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="material-card" onclick="selectMaterial(this, 'Kayu Jati')">
+                            <div class="fw-bold mb-1">Kayu Jati</div>
+                            <div class="small text-muted">Premium</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="material-card" onclick="selectMaterial(this, 'WPC Natural')">
+                            <div class="fw-bold mb-1">WPC Natural</div>
+                            <div class="small text-muted">Modern</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="material-card" onclick="selectMaterial(this, 'Bata Expose')">
+                            <div class="fw-bold mb-1">Bata Expose</div>
+                            <div class="small text-muted">Industrial</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="material-card" onclick="selectMaterial(this, 'Cat Minimalis')">
+                            <div class="fw-bold mb-1">Cat Minimalis</div>
+                            <div class="small text-muted">Clean</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-gold w-100 mb-3" onclick="processVisualization()">
+                    <i class="fas fa-wand-magic-sparkles"></i> Proses Visualisasi AI
+                </button>
+
+                <!-- Loader -->
+                <div class="loader" id="visualLoader">
+                    <div class="crane-loader">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <p class="fw-bold mt-3">AI sedang memproses visualisasi...</p>
+                </div>
+
+                <!-- Result -->
+                <div id="visualResult" style="display: none;">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-images"></i> Before & After Preview</h5>
+                    <div class="comparison-slider mb-4">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <img id="beforeImg" class="preview-image" src="" alt="Before">
+                                    <div class="badge-gold mt-2">BEFORE</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <img id="afterImg" class="preview-image" src="" alt="After">
+                                    <div class="badge-gold mt-2">AFTER</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-dark w-100 mb-2" onclick="openARView()">
+                        <i class="fas fa-cube"></i> Lihat di AR View
+                    </button>
+                    <button class="btn btn-gold w-100" onclick="proceedToEstimate()">
+                        <i class="fas fa-arrow-right"></i> Lanjut ke Estimasi Anggaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTIMATE SECTION -->
+    <section id="estimateSection" class="content-section">
+        <div class="container mt-4">
+            <h2 class="fw-bold mb-4"><i class="fas fa-calculator"></i> Estimasi Anggaran (RAB)</h2>
+
+            <!-- Input Area -->
+            <div class="feature-card mb-4">
+                <h5 class="fw-bold mb-3">Data Proyek</h5>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Luas Area (m²)</label>
+                    <input type="number" class="form-control" id="projectArea" placeholder="Contoh: 50" value="50">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Jenis Material</label>
+                    <select class="form-select" id="materialType">
+                        <option value="standard">Standard</option>
+                        <option value="premium">Premium</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Lokasi Proyek</label>
+                    <input type="text" class="form-control" id="projectLocation" placeholder="Contoh: Jakarta Selatan">
+                </div>
+                <button class="btn btn-gold w-100" onclick="calculateRAB()">
+                    <i class="fas fa-calculator"></i> Hitung RAB Otomatis
+                </button>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader" id="rabLoader">
+                <div class="crane-loader">
+                    <i class="fas fa-cog fa-spin"></i>
+                </div>
+                <p class="fw-bold mt-3">Menghitung RAB detail...</p>
+            </div>
+
+            <!-- RAB Result -->
+            <div id="rabResult" style="display: none;">
+                <h5 class="fw-bold mb-3"><i class="fas fa-file-invoice-dollar"></i> Rencana Anggaran Biaya</h5>
+                
+                <div class="table-responsive rab-table mb-4">
+                    <table class="table table-borderless mb-0">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Satuan</th>
+                                <th class="text-end">Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rabTableBody">
+                        </tbody>
+                        <tfoot>
+                            <tr class="rab-total">
+                                <td colspan="3" class="fw-bold">TOTAL ESTIMASI</td>
+                                <td class="text-end" id="rabTotal">Rp 0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Actions -->
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button class="btn btn-dark w-100" onclick="exportPDF()">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-gold w-100" onclick="shareWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Share via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT SECTION -->
+    <section id="projectSection" class="content-section">
+        <div class="container mt-4">
+            <h2 class="fw-bold mb-4"><i class="fas fa-project-diagram"></i> Manajemen Proyek</h2>
+
+            <!-- Progress Steps -->
+            <div class="feature-card mb-4">
+                <h5 class="fw-bold mb-4">Status Proyek Anda</h5>
+                <div class="row">
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="progress-step active">
+                            <div class="step-number">1</div>
+                            <div class="fw-bold">Konsultasi</div>
+                            <div class="small text-muted">Selesai</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="progress-step active">
+                            <div class="step-number">2</div>
+                            <div class="fw-bold">RAB & Desain</div>
+                            <div class="small text-muted">Selesai</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3">
+                        <div class="progress-step">
+                            <div class="step-number">3</div>
+                            <div class="fw-bold">Eksekusi</div>
+                            <div class="small text-muted">Dalam Proses</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Projects -->
+            <h5 class="fw-bold mb-3">Proyek Aktif</h5>
+            <div class="feature-card mb-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="fw-bold mb-1">Renovasi Rumah - Plafon WPC</h6>
+                        <small class="text-muted"><i class="fas fa-map-marker-alt"></i> Jakarta Selatan</small>
+                    </div>
+                    <span class="badge bg-warning text-dark">Progress 45%</span>
+                </div>
+                <div class="progress mb-2" style="height: 8px;">
+                    <div class="progress-bar" style="width: 45%; background: var(--primary-gold);"></div>
+                </div>
+                <div class="d-flex justify-content-between small">
+                    <span><i class="fas fa-calendar"></i> Mulai: 15 Nov 2025</span>
+                    <span><i class="fas fa-clock"></i> Estimasi Selesai: 30 Nov 2025</span>
+                </div>
+                <button class="btn btn-dark btn-sm mt-3 w-100" onclick="viewProjectDetail()">
+                    <i class="fas fa-eye"></i> Lihat Detail
+                </button>
+            </div>
+
+            <div class="feature-card mb-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="fw-bold mb-1">Pembangunan Pagar - Bata Expose</h6>
+                        <small class="text-muted"><i class="fas fa-map-marker-alt"></i> Tangerang</small>
+                    </div>
+                    <span class="badge bg-info text-dark">Progress 80%</span>
+                </div>
+                <div class="progress mb-2" style="height: 8px;">
+                    <div class="progress-bar" style="width: 80%; background: var(--primary-gold);"></div>
+                </div>
+                <div class="d-flex justify-content-between small">
+                    <span><i class="fas fa-calendar"></i> Mulai: 1 Nov 2025</span>
+                    <span><i class="fas fa-clock"></i> Estimasi Selesai: 25 Nov 2025</span>
+                </div>
+                <button class="btn btn-dark btn-sm mt-3 w-100" onclick="viewProjectDetail()">
+                    <i class="fas fa-eye"></i> Lihat Detail
+                </button>
+            </div>
+
+            <!-- Payment Schedule -->
+            <h5 class="fw-bold mb-3 mt-4">Jadwal Pembayaran</h5>
+            <div class="feature-card">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                    <div>
+                        <div class="fw-bold">Termin 1 (DP 30%)</div>
+                        <small class="text-muted">15 Nov 2025</small>
+                    </div>
+                    <span class="badge bg-success">Lunas</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                    <div>
+                        <div class="fw-bold">Termin 2 (40%)</div>
+                        <small class="text-muted">20 Nov 2025</small>
+                    </div>
+                    <span class="badge bg-success">Lunas</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Termin 3 (30%)</div>
+                        <small class="text-muted">Jatuh Tempo: 30 Nov 2025</small>
+                    </div>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                </div>
+                <button class="btn btn-gold w-100 mt-3" onclick="payNow()">
+                    <i class="fas fa-credit-card"></i> Bayar Sekarang
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section id="profileSection" class="content-section">
+        <div class="container mt-4">
+            <h2 class="fw-bold mb-4"><i class="fas fa-user"></i> Profil Saya</h2>
+
+            <!-- User Info -->
+            <div class="feature-card text-center mb-4">
+                <div class="mb-3">
+                    <div>
+                        <img src="/1.jpg" style="width: 100px; height: 100px; background: var(--primary-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-size: 2.5rem; color: var(--dark);">
+                    </div>
+                </div>
+                <h5 class="fw-bold mb-1">Andini Zafira Keyzia Susantio</h5>
+                <p class="text-muted mb-3">azafirakeyziasusantip@gmail.com</p>
+                <!-- <button class="btn btn-dark btn-sm" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Edit Profil
+                </button> -->
+            </div>
+
+            <!-- Menu -->
+            <div class="feature-card mb-3" onclick="showNotification('Fitur dalam pengembangan')">
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Riwayat Proyek</div>
+                        <small class="text-muted">Lihat semua proyek selesai</small>
+                    </div>
+                    <i class="fas fa-chevron-right text-muted"></i>
+                </div>
+            </div>
+
+            <div class="feature-card mb-3" onclick="showNotification('Fitur dalam pengembangan')">
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Desain Tersimpan</div>
+                        <small class="text-muted">Akses desain favorit Anda</small>
+                    </div>
+                    <i class="fas fa-chevron-right text-muted"></i>
+                </div>
+            </div>
+
+            <div class="feature-card mb-3" onclick="showNotification('Fitur dalam pengembangan')">
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Bantuan & Support</div>
+                        <small class="text-muted">Hubungi tim customer service</small>
+                    </div>
+                    <i class="fas fa-chevron-right text-muted"></i>
+                </div>
+            </div>
+
+            <div class="feature-card mb-3" onclick="showNotification('Fitur dalam pengembangan')">
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Pengaturan</div>
+                        <small class="text-muted">Atur preferensi aplikasi</small>
+                    </div>
+                    <i class="fas fa-chevron-right text-muted"></i>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="text-center mt-5">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'%3E%3Ctext x='10' y='35' font-family='Montserrat' font-weight='800' font-size='28' fill='%23000'%3EARCHITEKTA%3C/text%3E%3Ccircle cx='185' cy='25' r='8' fill='%23D4AF37'/%3E%3C/svg%3E" alt="Logo" style="height: 40px;" class="mb-3">
+                <p class="text-muted small mb-1">Versi 1.0.0</p>
+                <p class="text-muted small">© 2025 Architekta. All Rights Reserved.</p>
+                <p class="text-muted small mt-3">
+                    <i class="fas fa-code"></i> Developed by<br>
+                    <strong>ANDINI ZAFIRA KEYZIA SUSANTIO</strong><br>
+                    Mahasiswa Semester 5, Jurusan Bisnis Digital
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="d-flex">
+            <div class="nav-item">
+                <a href="#" class="nav-link active" onclick="showSection('homeSection'); return false;">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" onclick="showSection('visualizeSection'); return false;">
+                    <i class="fas fa-magic"></i>
+                    <span>Visualize</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" onclick="showSection('estimateSection'); return false;">
+                    <i class="fas fa-calculator"></i>
+                    <span>Estimate</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" onclick="showSection('projectSection'); return false;">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Project</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link" onclick="showSection('profileSection'); return false;">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global Variables
+        let selectedProject = '';
+        let selectedMaterial = '';
+        let deferredPrompt;
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(generateServiceWorker())
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+
+        // Generate Service Worker dynamically
+        function generateServiceWorker() {
+            const swCode = `
+                const CACHE_NAME = 'architekta-v1';
+                const urlsToCache = ['/'];
+
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then(cache => cache.addAll(urlsToCache))
+                    );
+                });
+
+                self.addEventListener('fetch', event => {
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then(response => response || fetch(event.request))
+                    );
+                });
+            `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            return URL.createObjectURL(blob);
+        }
+
+        // Generate Manifest
+        const manifestData = {
+            name: 'Architekta',
+            short_name: 'Architekta',
+            description: 'Platform Konstruksi Digital',
+            start_url: '/',
+            display: 'standalone',
+            background_color: '#000000',
+            theme_color: '#000000',
+            icons: [
+                {
+                    src: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Crect fill="%23000000" width="200" height="200"/%3E%3Ctext x="100" y="120" text-anchor="middle" font-size="80" fill="%23D4AF37" font-family="Arial" font-weight="bold"%3EA%3C/text%3E%3C/svg%3E',
+                    sizes: '192x192',
+                    type: 'image/svg+xml'
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+        // PWA Install Prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBtn').style.display = 'block';
+            document.getElementById('installPrompt').classList.add('show');
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response: ${outcome}`);
+                deferredPrompt = null;
+                document.getElementById('installBtn').style.display = 'none';
+                document.getElementById('installPrompt').classList.remove('show');
+            }
+        });
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update bottom nav
+            document.querySelectorAll('.bottom-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const linkMap = {
+                'homeSection': 0,
+                'visualizeSection': 1,
+                'estimateSection': 2,
+                'projectSection': 3,
+                'profileSection': 4
+            };
+
+            const links = document.querySelectorAll('.bottom-nav .nav-link');
+            if (links[linkMap[sectionId]]) {
+                links[linkMap[sectionId]].classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Project Selection
+        function selectProject(type) {
+            selectedProject = type;
+            document.querySelectorAll('.project-type').forEach(el => {
+                el.classList.remove('active');
+            });
+            event.target.closest('.project-type').classList.add('active');
+            showNotification(`Jenis proyek ${type} dipilih`);
+        }
+
+        // Material Selection
+        function selectMaterial(element, material) {
+            selectedMaterial = material;
+            document.querySelectorAll('.material-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            showNotification(`Material ${material} dipilih`);
+        }
+
+        // Image Preview
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                    document.getElementById('previewContainer').style.display = 'block';
+                    showNotification('Foto berhasil diupload');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Process Visualization
+        function processVisualization() {
+            if (!selectedProject) {
+                showNotification('Pilih jenis proyek terlebih dahulu!');
+                return;
+            }
+            if (!selectedMaterial) {
+                showNotification('Pilih material terlebih dahulu!');
+                return;
+            }
+
+            // Show loader
+            document.getElementById('visualLoader').classList.add('active');
+            document.getElementById('visualResult').style.display = 'none';
+
+            // Simulate AI processing
+            setTimeout(() => {
+                document.getElementById('visualLoader').classList.remove('active');
+                document.getElementById('visualResult').style.display = 'block';
+                
+                // Set before/after images
+                const beforeSrc = document.getElementById('previewImage').src;
+                document.getElementById('beforeImg').src = beforeSrc;
+                document.getElementById('afterImg').src = beforeSrc; // In real app, this would be AI-processed image
+                
+                showNotification('Visualisasi berhasil diproses!');
+            }, 3000);
+        }
+
+        // Open AR View
+        function openARView() {
+            showNotification('Membuka AR View... (Fitur ini memerlukan kamera)');
+        }
+
+        // Proceed to Estimate
+        function proceedToEstimate() {
+            showSection('estimateSection');
+            showNotification('Lanjut ke estimasi anggaran');
+        }
+
+        // Calculate RAB
+        function calculateRAB() {
+            const area = document.getElementById('projectArea').value;
+            const materialType = document.getElementById('materialType').value;
+            const location = document.getElementById('projectLocation').value;
+
+            if (!area || !location) {
+                showNotification('Lengkapi semua data proyek!');
+                return;
+            }
+
+            // Show loader
+            document.getElementById('rabLoader').classList.add('active');
+            document.getElementById('rabResult').style.display = 'none';
+
+            // Simulate calculation
+            setTimeout(() => {
+                document.getElementById('rabLoader').classList.remove('active');
+                document.getElementById('rabResult').style.display = 'block';
+
+                // Generate RAB data
+                const multiplier = materialType === 'standard' ? 1 : materialType === 'premium' ? 1.5 : 2;
+                const basePrice = 500000;
+
+                const rabData = [
+                    { item: 'Material Utama', qty: area, unit: 'm²', price: basePrice * multiplier },
+                    { item: 'Upah Pekerja', qty: area, unit: 'm²', price: 150000 },
+                    { item: 'Struktur & Rangka', qty: area, unit: 'm²', price: 200000 },
+                    { item: 'Finishing & Cat', qty: area, unit: 'm²', price: 100000 },
+                    { item: 'Logistik & Transport', qty: 1, unit: 'ls', price: 2000000 }
+                ];
+
+                let total = 0;
+                let tableHTML = '';
+
+                rabData.forEach(item => {
+                    const subtotal = item.qty * item.price;
+                    total += subtotal;
+                    tableHTML += `
+                        <tr>
+                            <td>${item.item}</td>
+                            <td>${item.qty}</td>
+                            <td>${item.unit}</td>
+                            <td class="text-end">Rp ${subtotal.toLocaleString('id-ID')}</td>
+                        </tr>
+                    `;
+                });
+
+                document.getElementById('rabTableBody').innerHTML = tableHTML;
+                document.getElementById('rabTotal').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+
+                showNotification('RAB berhasil dihitung!');
+            }, 2500);
+        }
+
+        // Export PDF
+        function exportPDF() {
+            showNotification('Mengekspor RAB ke PDF...');
+            setTimeout(() => {
+                showNotification('PDF berhasil diunduh!');
+            }, 1500);
+        }
+
+        // Share WhatsApp
+        function shareWhatsApp() {
+            const message = `Halo! Saya tertarik dengan proposal RAB dari Architekta. Mohon info lebih lanjut.`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // View Project Detail
+        function viewProjectDetail() {
+            showNotification('Membuka detail proyek...');
+        }
+
+        // Pay Now
+        function payNow() {
+            showNotification('Mengarahkan ke halaman pembayaran...');
+        }
+
+        // Edit Profile
+        function editProfile() {
+            showNotification('Fitur edit profil dalam pengembangan');
+        }
+
+        // Open Chatbot
+        function openChatbot() {
+            showNotification('Chatbot AI Konstruksi: Halo! Ada yang bisa saya bantu?');
+        }
+
+        // Show Notification
+        function showNotification(message) {
+            const toast = document.getElementById('customToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Architekta PWA initialized');
+            
+            // Show install prompt after 5 seconds
+            setTimeout(() => {
+                if (document.getElementById('installBtn').style.display === 'none') {
+                    document.getElementById('installPrompt').classList.add('show');
+                    setTimeout(() => {
+                        document.getElementById('installPrompt').classList.remove('show');
+                    }, 5000);
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
